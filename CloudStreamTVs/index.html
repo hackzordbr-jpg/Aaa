@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="CloudStream TV - Streaming de filmes e séries para Smart TV Samsung">
+    <title>CloudStream TV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="logo-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="80" y2="80">
+                                <stop offset="0%" stop-color="#6C63FF"/>
+                                <stop offset="100%" stop-color="#E040FB"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="80" height="80" rx="20" fill="url(#logoGrad)"/>
+                        <path d="M30 25L58 40L30 55V25Z" fill="white" opacity="0.95"/>
+                    </svg>
+                </div>
+                <h1 class="splash-title">CloudStream<span class="accent">TV</span></h1>
+            </div>
+            <div class="splash-loader">
+                <div class="loader-bar"><div class="loader-fill"></div></div>
+                <p class="loader-text">Carregando...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app hidden">
+        <!-- Top Navbar — Netflix style -->
+        <nav id="topnav" class="topnav">
+            <div class="topnav-left">
+                <div class="topnav-logo">
+                    <svg width="28" height="28" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="navLogoGrad" x1="0" y1="0" x2="80" y2="80">
+                                <stop offset="0%" stop-color="#E63946"/>
+                                <stop offset="100%" stop-color="#FF6B6B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="80" height="80" rx="16" fill="url(#navLogoGrad)"/>
+                        <path d="M30 25L58 40L30 55V25Z" fill="white" opacity="0.95"/>
+                    </svg>
+                    <span class="topnav-brand">CloudStream</span>
+                </div>
+                <ul class="nav-list" id="nav-list">
+                    <li class="nav-item active" data-page="home" data-nav-index="0"><span>Início</span></li>
+                    <li class="nav-item" data-page="movies" data-nav-index="1"><span>Filmes</span></li>
+                    <li class="nav-item" data-page="series" data-nav-index="2"><span>Séries</span></li>
+                    <li class="nav-item" data-page="anime" data-nav-index="3"><span>Anime</span></li>
+                    <li class="nav-item" data-page="favorites" data-nav-index="4"><span>Favoritos</span></li>
+                </ul>
+            </div>
+            <div class="topnav-right">
+                <li class="nav-item nav-search" data-page="search" data-nav-index="5">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </li>
+                <li class="nav-item nav-settings" data-page="settings" data-nav-index="6">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                </li>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <!-- Home Page -->
+            <section id="page-home" class="page active">
+                <!-- Hero Carousel — Multi-film showcase -->
+                <div id="hero-banner" class="hero-banner">
+                    <div id="hero-slides" class="hero-slides">
+                        <!-- Slides populated by JS -->
+                    </div>
+                    <div class="hero-gradient"></div>
+                    <div class="hero-content">
+                        <div class="hero-badge">Em Destaque</div>
+                        <h1 id="hero-title" class="hero-title">Carregando...</h1>
+                        <p id="hero-description" class="hero-description">Conectando aos provedores...</p>
+                        <div class="hero-meta">
+                            <span id="hero-year" class="hero-meta-item"></span>
+                            <span id="hero-rating" class="hero-meta-item"></span>
+                            <span id="hero-type" class="hero-meta-item"></span>
+                        </div>
+                        <div class="hero-actions">
+                            <button id="hero-play-btn" class="btn btn-primary focusable" data-nav-row="hero" data-nav-col="0">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Assistir</span>
+                            </button>
+                            <button id="hero-info-btn" class="btn btn-secondary focusable" data-nav-row="hero" data-nav-col="1">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                <span>Detalhes</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Slide Indicators -->
+                    <div id="hero-indicators" class="hero-indicators"></div>
+                    <!-- Slide Counter -->
+                    <div id="hero-counter" class="hero-counter">
+                        <span id="hero-current-num">1</span> / <span id="hero-total-num">1</span>
+                    </div>
+                </div>
+
+                <!-- Brand Hubs (Disney+ style Collections) -->
+                <div class="brand-hubs">
+                    <button class="brand-hub-card focusable" data-collection-id="9485" data-title="Velozes & Furiosos" data-nav-row="brands" data-nav-col="0">
+                        <span class="brand-title">Velozes & Furiosos</span>
+                        <div class="brand-glow"></div>
+                    </button>
+                    <button class="brand-hub-card focusable" data-collection-id="295" data-title="Piratas do Caribe" data-nav-row="brands" data-nav-col="1">
+                        <span class="brand-title">Piratas do Caribe</span>
+                        <div class="brand-glow"></div>
+                    </button>
+                    <button class="brand-hub-card focusable" data-collection-id="1241" data-title="Harry Potter" data-nav-row="brands" data-nav-col="2">
+                        <span class="brand-title">Harry Potter</span>
+                        <div class="brand-glow"></div>
+                    </button>
+                    <button class="brand-hub-card focusable" data-collection-id="87096" data-title="Avatar" data-nav-row="brands" data-nav-col="3">
+                        <span class="brand-title">Avatar</span>
+                        <div class="brand-glow"></div>
+                    </button>
+                    <button class="brand-hub-card focusable" data-collection-id="119" data-title="O Senhor dos Anéis" data-nav-row="brands" data-nav-col="4">
+                        <span class="brand-title">Senhor dos Anéis</span>
+                        <div class="brand-glow"></div>
+                    </button>
+                </div>
+
+                <!-- Content Rows -->
+                <div id="content-rows" class="content-rows">
+                    <!-- Rows will be dynamically generated -->
+                </div>
+            </section>
+
+            <!-- Browse / Ver Todos Page -->
+            <section id="page-browse" class="page">
+                <div class="browse-header">
+                    <button id="browse-back-btn" class="browse-back focusable" data-nav-row="browse-back" data-nav-col="0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <h2 id="browse-title" class="browse-title">Explorar</h2>
+                </div>
+                <div id="browse-genres" class="browse-genres">
+                    <!-- Genre tabs populated by JS -->
+                </div>
+                <div id="browse-grid" class="content-grid browse-grid"></div>
+                <div id="browse-load-more" class="browse-load-more hidden">
+                    <button id="browse-more-btn" class="btn btn-secondary focusable">Carregar Mais</button>
+                </div>
+            </section>
+
+            <!-- Search Page — Integrated keyboard + results -->
+            <section id="page-search" class="page">
+                <div class="search-page">
+                    <div class="search-left">
+                        <div class="search-input-bar">
+                            <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <span id="search-display-text" class="search-display-text"></span>
+                            <span class="search-cursor">|</span>
+                        </div>
+                        <div id="search-keys" class="search-keys">
+                            <!-- Built by JS -->
+                        </div>
+                    </div>
+                    <div class="search-right">
+                        <div id="search-results" class="search-results-grid">
+                            <div class="search-empty">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <p>Busque filmes, séries e anime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Movies Page -->
+            <section id="page-movies" class="page">
+                <h2 class="page-title">Filmes</h2>
+                <div id="movies-genres" class="browse-genres">
+                    <!-- Genre tabs populated by JS -->
+                </div>
+                <div id="movies-grid" class="content-grid browse-grid"></div>
+                <div id="movies-load-more" class="browse-load-more">
+                    <button id="movies-more-btn" class="btn btn-secondary focusable">Carregar Mais</button>
+                </div>
+            </section>
+
+            <!-- Series Page -->
+            <section id="page-series" class="page">
+                <h2 class="page-title">Séries</h2>
+                <div id="series-genres" class="browse-genres">
+                    <!-- Genre tabs populated by JS -->
+                </div>
+                <div id="series-grid" class="content-grid browse-grid"></div>
+                <div id="series-load-more" class="browse-load-more">
+                    <button id="series-more-btn" class="btn btn-secondary focusable">Carregar Mais</button>
+                </div>
+            </section>
+
+            <!-- Anime Page -->
+            <section id="page-anime" class="page">
+                <h2 class="page-title">Anime</h2>
+                <div id="anime-grid" class="content-grid"></div>
+            </section>
+
+            <!-- Favorites Page -->
+            <section id="page-favorites" class="page">
+                <h2 class="page-title">Favoritos</h2>
+                <div id="favorites-grid" class="content-grid">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                        <p>Nenhum favorito adicionado</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page">
+                <h2 class="page-title">Configurações</h2>
+                <div id="settings-container" class="settings-container">
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Provedores</h3>
+                        <div id="providers-list" class="settings-list"></div>
+                    </div>
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Reprodução</h3>
+                        <div class="settings-list">
+                            <div class="settings-item focusable" data-nav-row="settings" data-nav-col="0">
+                                <span>Qualidade Padrão</span>
+                                <span class="settings-value" id="default-quality">Auto</span>
+                            </div>
+                            <div class="settings-item focusable" data-nav-row="settings" data-nav-col="1">
+                                <span>Legendas</span>
+                                <span class="settings-value" id="subtitles-lang">Português</span>
+                            </div>
+                            <div class="settings-item focusable" data-nav-row="settings" data-nav-col="2">
+                                <span>Auto-play próximo episódio</span>
+                                <span class="settings-value" id="autoplay-next">Ativado</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3 class="settings-group-title">Sobre</h3>
+                        <div class="settings-list">
+                            <div class="settings-item">
+                                <span>Versão</span>
+                                <span class="settings-value">1.0.0</span>
+                            </div>
+                            <div class="settings-item">
+                                <span>Plataforma</span>
+                                <span class="settings-value">Samsung Tizen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Detail Modal -->
+        <div id="detail-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content detail-modal-content">
+                <div id="detail-hero" class="detail-hero">
+                    <div class="detail-gradient"></div>
+                    <div class="detail-info">
+                        <div class="detail-info-main">
+                            <h1 id="detail-title" class="detail-title"></h1>
+                            <div class="detail-meta">
+                                <span id="detail-year" class="detail-meta-item"></span>
+                                <span id="detail-rating" class="detail-meta-item rating"></span>
+                                <span id="detail-type" class="detail-meta-item"></span>
+                                <span id="detail-duration" class="detail-meta-item"></span>
+                            </div>
+                            <p id="detail-description" class="detail-description"></p>
+                            <div class="detail-actions">
+                                <button id="detail-play-btn" class="btn btn-primary focusable" data-nav-row="detail-actions" data-nav-col="0">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Assistir</span>
+                                </button>
+                                <button id="detail-fav-btn" class="btn btn-outline focusable" data-nav-row="detail-actions" data-nav-col="1">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                                    <span>Favoritar</span>
+                                </button>
+                                <button id="detail-close-btn" class="btn btn-ghost focusable" data-nav-row="detail-actions" data-nav-col="2">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                    <span>Fechar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="detail-info-sidebar">
+                            <div class="sidebar-item">
+                                <span class="sidebar-label">Elenco:</span>
+                                <span id="detail-cast" class="sidebar-value"></span>
+                            </div>
+                            <div class="sidebar-item">
+                                <span class="sidebar-label">Gêneros:</span>
+                                <span id="detail-genres" class="sidebar-value"></span>
+                            </div>
+                            <div class="sidebar-item" id="detail-director-box">
+                                <span class="sidebar-label">Direção:</span>
+                                <span id="detail-director" class="sidebar-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Seasons (For Series) -->
+                <div id="detail-seasons-container" class="detail-seasons hidden">
+                    <div id="season-selector" class="season-selector"></div>
+                    <div id="episodes-list" class="episodes-list"></div>
+                </div>
+
+                <!-- Similar Items -->
+                <div id="detail-similar-container" class="detail-similar hidden">
+                    <h3 class="detail-section-title">Mais Títulos Semelhantes</h3>
+                    <div id="detail-similar-grid" class="content-grid detail-similar-grid"></div>
+                </div>
+
+                <!-- Sources -->
+                <div id="detail-sources" class="detail-sources hidden">
+                    <h3>Fontes Disponíveis</h3>
+                    <div id="sources-list" class="sources-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Player (Netflix Bottom-Bar Style v5) -->
+        <div id="player-overlay" class="player-overlay hidden">
+            <object id="av-player" type="application/avplayer" style="width:1920px;height:1080px;position:absolute;top:0;left:0;z-index:0;"></object>
+            <video id="video-player" class="video-player"></video>
+            <div id="player-controls" class="player-controls">
+                <!-- Top Bar — Title only -->
+                <div class="player-top-bar">
+                    <button id="player-back-btn" class="player-btn focusable">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="player-title-info">
+                        <span id="player-title" class="player-title-text"></span>
+                        <span id="player-episode" class="player-episode-text"></span>
+                    </div>
+                </div>
+
+                <!-- Center — NOTHING (clean video). Only transient seek feedback appears here. -->
+                <div class="player-center-spacer"></div>
+
+                <!-- Bottom Panel — Netflix Style -->
+                <div class="player-bottom-panel">
+                    <!-- Progress Bar -->
+                    <div class="player-progress-row">
+                        <span id="player-current-time" class="player-time">0:00</span>
+                        <div id="player-progress-container" class="player-progress-container focusable">
+                            <div class="player-progress-bg">
+                                <div id="player-progress-buffered" class="player-progress-buffered"></div>
+                                <div id="player-progress-fill" class="player-progress-fill"></div>
+                            </div>
+                        </div>
+                        <span id="player-duration" class="player-time">0:00</span>
+                    </div>
+
+                    <!-- Controls Row -->
+                    <div class="player-controls-row">
+                        <!-- Left Group: Play + Seek + Episodes -->
+                        <div class="controls-left">
+                            <button id="player-play-pause-btn" class="ctrl-btn focusable" title="Play/Pause">
+                                <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" class="hidden"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                            </button>
+                            <button id="player-rewind-btn" class="ctrl-btn focusable" title="Voltar 10s">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 5V1l-5 5 5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6h-2c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                                <span class="ctrl-label">10</span>
+                            </button>
+                            <button id="player-forward-btn" class="ctrl-btn focusable" title="Avançar 10s">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 13c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2z"/></svg>
+                                <span class="ctrl-label">10</span>
+                            </button>
+                            <div class="ctrl-divider"></div>
+                            <button id="player-prev-ep-btn" class="ctrl-btn ep-btn focusable disabled" title="Episódio Anterior">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+                            <button id="player-next-ep-btn" class="ctrl-btn ep-btn focusable disabled" title="Próximo Episódio">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
+                            <span id="player-next-hint" class="next-ep-label" style="display:none;">
+                                Próximo: <span id="next-ep-hint-title"></span>
+                            </span>
+                        </div>
+
+                        <!-- Right Group: Quality + Subtitles -->
+                        <div class="controls-right">
+                            <button id="player-subtitle-btn" class="ctrl-btn focusable" title="Legendas">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 12h3M14 12h3M7 16h10"/></svg>
+                            </button>
+                            <button id="player-quality-btn" class="ctrl-btn focusable" title="Qualidade">
+                                <span id="quality-label">HD</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="player-loading" class="player-loading hidden">
+                <div class="spinner"></div>
+                <span class="buffering-text">Carregando...</span>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- HLS.js para fallback no Simulador/Navegador (pois o AVPlay só funciona na TV real) -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/providers.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    // FAILSAFE: Force remove splash after 3 seconds no matter what
+    setTimeout(function() {
+        var splash = document.getElementById('splash-screen');
+        var app = document.getElementById('app');
+        if (splash && !splash.classList.contains('hidden')) {
+            console.log('[Failsafe] Force removing splash screen');
+            splash.style.display = 'none';
+            splash.classList.add('hidden');
+            if (app) app.classList.remove('hidden');
+        }
+    }, 3000);
+    </script>
+</body>
+</html>
