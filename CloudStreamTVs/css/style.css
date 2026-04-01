@@ -1,0 +1,23 @@
+/* CloudStream TV — Style Orchestrator */
+/* All styles loaded via main.css, components.css, player.css, animations.css */
+/* This file exists for backward compatibility */
+
+/* Ensure smooth GPU-accelerated transforms on Tizen */
+.content-card,
+.nav-item,
+.btn,
+.player-btn,
+.player-center-btn,
+.key,
+.episode-card,
+.source-item {
+    will-change: transform;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* Tizen WebView performance optimization */
+.row-scroll {
+    -webkit-overflow-scrolling: touch;
+    transform: translateZ(0);
+}

@@ -1,0 +1,427 @@
+/* ═══════════════════════════════════════════════════════════════
+   CloudStream TV — Netflix Bottom-Bar Player v5
+   Centro limpo, tudo embaixo. Melhor que Netflix.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Base ── */
+.player-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 1920px; height: 1080px;
+    background: #000;
+    z-index: 1000;
+}
+.player-overlay.avplay-active { background: transparent !important; }
+
+html.avplay-mode, body.avplay-mode,
+body.avplay-mode #app, body.avplay-mode .app,
+body.avplay-mode main, body.avplay-mode .main-content,
+body.avplay-mode .sidebar {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+body.avplay-mode .player-overlay { background: transparent !important; }
+.player-overlay.avplay-active .video-player { display: none !important; }
+
+#av-player { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; z-index: 0; }
+.player-overlay:not(.avplay-active) #av-player { display: none; }
+
+.video-player {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    background: #000;
+    position: relative; z-index: 1;
+}
+
+/* ═══════════════════════════════════════════
+   Controls Overlay
+   ═══════════════════════════════════════════ */
+.player-controls {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 1;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2;
+    pointer-events: none;
+}
+.player-controls > * { pointer-events: auto; }
+.player-controls.hidden-controls { opacity: 0; pointer-events: none; }
+
+/* ═══════════════════════════════════════════
+   Top Bar — Minimal
+   ═══════════════════════════════════════════ */
+.player-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 56px 60px;
+    background: linear-gradient(180deg,
+        rgba(0,0,0,0.75) 0%,
+        rgba(0,0,0,0.3) 50%,
+        transparent 100%
+    );
+}
+
+.player-btn {
+    width: 48px; height: 48px; min-width: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+}
+.player-btn svg { width: 28px; height: 28px; }
+.player-btn.focused {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.1);
+}
+
+.player-title-info {
+    flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.player-title-text {
+    font-size: 24px; font-weight: 800; color: white;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.8);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-episode-text {
+    font-size: 14px; color: rgba(255,255,255,0.45);
+    font-weight: 500; letter-spacing: 0.3px;
+}
+
+/* ═══════════════════════════════════════════
+   Center Spacer — CLEAN
+   ═══════════════════════════════════════════ */
+.player-center-spacer { flex: 1; }
+
+/* ═══════════════════════════════════════════
+   Bottom Panel — The Netflix Bar
+   ═══════════════════════════════════════════ */
+.player-bottom-panel {
+    padding: 0 56px 40px;
+    background: linear-gradient(0deg,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.6) 40%,
+        rgba(0,0,0,0.2) 70%,
+        transparent 100%
+    );
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ── Progress Row ── */
+.player-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.player-time {
+    font-size: 14px; font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    min-width: 60px; text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.3px;
+}
+
+.player-progress-container {
+    flex: 1;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 12px 0;
+    position: relative;
+}
+
+.player-progress-bg {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    position: relative;
+    overflow: visible;
+    transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.player-progress-container.focused .player-progress-bg {
+    height: 7px;
+}
+
+.player-progress-buffered {
+    position: absolute; top: 0; left: 0;
+    height: 100%;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+}
+
+.player-progress-fill {
+    position: absolute; top: 0; left: 0;
+    height: 100%;
+    background: #e50914; /* Netflix red */
+    border-radius: 2px;
+    transition: width 0.15s linear;
+}
+
+/* Scrubber Thumb */
+.player-progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -7px; top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 14px; height: 14px;
+    background: #e50914;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(229,9,20,0.5), 0 2px 4px rgba(0,0,0,0.5);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.player-progress-container.focused .player-progress-fill::after {
+    transform: translateY(-50%) scale(1);
+}
+
+/* ── Controls Row ── */
+.player-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.controls-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.controls-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ── Control Button (Universal) ── */
+.ctrl-btn {
+    width: 48px; height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    outline: none;
+    position: relative;
+}
+
+.ctrl-btn svg {
+    width: 28px; height: 28px;
+    transition: transform 0.2s ease;
+}
+
+/* Play/Pause is slightly larger */
+.ctrl-btn#player-play-pause-btn {
+    width: 52px; height: 52px;
+}
+.ctrl-btn#player-play-pause-btn svg {
+    width: 32px; height: 32px;
+}
+
+/* Seek label "10" inside the seek icon */
+.ctrl-label {
+    position: absolute;
+    font-size: 9px; font-weight: 800;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: -0.3px;
+    pointer-events: none;
+    /* Centered on the icon */
+    top: 50%; left: 50%;
+    transform: translate(-50%, -10%);
+}
+
+/* Episode nav buttons */
+.ctrl-btn.ep-btn.disabled {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* Divider line between seek and episode buttons */
+.ctrl-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255,255,255,0.12);
+    margin: 0 8px;
+}
+
+/* Next episode label inline */
+.next-ep-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    margin-left: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+.next-ep-label span {
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+}
+
+/* Quality label */
+#quality-label {
+    font-size: 12px; font-weight: 800;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.8px;
+}
+
+/* ── Focus States ── */
+.ctrl-btn.focused {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.15);
+}
+
+.ctrl-btn.focused svg {
+    transform: scale(1.05);
+}
+
+/* Play button has special focus — Netflix red glow */
+.ctrl-btn#player-play-pause-btn.focused {
+    background: rgba(229,9,20,0.15);
+    box-shadow: 0 0 20px rgba(229,9,20,0.2);
+}
+
+/* ═══════════════════════════════════════════
+   Seek Visual Feedback (Center of screen)
+   ═══════════════════════════════════════════ */
+.seek-feedback {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    animation: seekPulse 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 4;
+}
+.seek-feedback.seek-left { left: 25%; }
+.seek-feedback.seek-right { right: 25%; }
+
+.seek-feedback .seek-circle {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.seek-feedback .seek-circle svg {
+    width: 32px; height: 32px;
+    fill: white; opacity: 0.8;
+}
+.seek-feedback .seek-seconds {
+    font-size: 14px; font-weight: 700;
+    color: rgba(255,255,255,0.6);
+}
+@keyframes seekPulse {
+    0% { opacity: 0; transform: translateY(-50%) scale(0.7); }
+    30% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+    100% { opacity: 0; transform: translateY(-50%) scale(1.1); }
+}
+
+/* ═══════════════════════════════════════════
+   Next Episode Auto-Play Card
+   ═══════════════════════════════════════════ */
+.next-episode-card {
+    position: absolute;
+    bottom: 160px; right: 56px;
+    background: rgba(20,20,20,0.92);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 5;
+    animation: cardSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 380px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+}
+@keyframes cardSlideIn {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.next-episode-card .next-ep-info { flex: 1; min-width: 0; }
+.next-episode-card .next-ep-label {
+    font-size: 10px; font-weight: 700;
+    color: #e50914; text-transform: uppercase;
+    letter-spacing: 1.2px; margin-bottom: 4px;
+}
+.next-episode-card .next-ep-title {
+    font-size: 14px; font-weight: 600; color: white;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.next-episode-card .next-ep-meta {
+    font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 2px;
+}
+.next-episode-card .next-ep-play-btn {
+    width: 48px; height: 48px; min-width: 48px;
+    border-radius: 4px;
+    background: white; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.next-episode-card .next-ep-play-btn svg {
+    width: 20px; height: 20px; fill: #141414;
+}
+.next-episode-card .next-ep-play-btn.focused {
+    background: #e50914;
+    transform: scale(1.08);
+}
+.next-episode-card .next-ep-play-btn.focused svg {
+    fill: white;
+}
+
+/* ═══════════════════════════════════════════
+   Loading Spinner
+   ═══════════════════════════════════════════ */
+.player-loading {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+.player-loading .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid rgba(255,255,255,0.08);
+    border-top-color: #e50914;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.player-loading .buffering-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+}
